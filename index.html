@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkLens — Plain-Language Phishing Link Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a href="#checker" class="brand" aria-label="LinkLens home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M10.6 13.4a2.5 2.5 0 0 0 3.54 0l3.18-3.18a2.5 2.5 0 0 0-3.54-3.54l-1.82 1.82" />
+            <path d="M13.4 10.6a2.5 2.5 0 0 0-3.54 0l-3.18 3.18a2.5 2.5 0 0 0 3.54 3.54l1.82-1.82" />
+          </svg>
+        </span>
+        <span>LinkLens</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#checker">Checker</a>
+        <a href="#scanner">File scanner</a>
+        <a href="#examples">Examples</a>
+        <a href="#quiz">Spot the fake</a>
+        <a href="#safety">Stay safe</a>
+        <a href="#process">How it works</a>
+        <a href="#history">History</a>
+        <a href="#account"><span class="account-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></svg></span><span>Account</span></a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section id="checker" class="hero">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> Free browser safety tool</p>
+            <h1>Check a sketchy link before you tap it.</h1>
+            <p class="lead">
+              Paste any link from Instagram, WhatsApp, X, or a text message. We show
+              who really owns it and explain the risk in plain English.
+            </p>
+            <ul class="hero-benefits" aria-label="How LinkLens protects you">
+              <li><span aria-hidden="true">✓</span><div><strong>Private scan</strong><small>Analyzed in your browser</small></div></li>
+              <li><span aria-hidden="true">✓</span><div><strong>Never opened</strong><small>We inspect, not visit</small></div></li>
+              <li><span aria-hidden="true">✓</span><div><strong>Clear answers</strong><small>Risks explained simply</small></div></li>
+            </ul>
+          </div>
+          <div class="hero-visual" aria-label="Cyber security illustration">
+            <img
+              src="assets/security-workspace.jpg"
+              alt="A person using a laptop for secure online work"
+            />
+            <div class="visual-overlay">
+              <div class="shield-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img">
+                  <path d="M12 3l7 3v5c0 4.6-2.9 8.4-7 10-4.1-1.6-7-5.4-7-10V6l7-3z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <strong>Link protected</strong>
+                <span>Private browser scan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="checker-form" class="checker-box" novalidate>
+          <label for="url-input" class="sr-only">Website link to check</label>
+          <div class="input-row">
+            <input
+              id="url-input"
+              type="text"
+              placeholder="Paste a suspicious link (e.g. instagram-verify.xyz)"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn-primary">Check link</button>
+          </div>
+          <p id="error-box" class="error" role="alert"></p>
+          <div class="quick-links">
+            <span>Try:</span>
+            <button type="button" class="link-btn" data-url="http://instagram.com.verify-account-now.xyz/blue-tick/login?redirect=https://steal-login.top">Instagram DM</button>
+            <button type="button" class="link-btn" data-url="https://amaz0n-free-gift-claim.click/winner/prize">WhatsApp Forward</button>
+            <button type="button" class="link-btn" data-url="https://bit.ly/usps-parcel-hold-29">SMS Alert</button>
+          </div>
+        </form>
+
+        <p class="note">
+          Safe inspection: links are analyzed inside your browser and are never opened.
+        </p>
+      </section>
+
+      <section id="result-box" class="card verdict-card hidden" aria-live="polite"></section>
+
+      <section id="examples" class="section">
+        <h2>Common social media traps</h2>
+        <p class="section-sub">Choose a message to load its link into the checker, then verify it yourself.</p>
+        <div id="examples-grid" class="examples-grid"></div>
+      </section>
+
+      <section id="scanner" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Private file check</p>
+            <h2>Inspect a downloaded file</h2>
+            <p class="section-sub">
+              Local checks identify common file formats and some suspicious patterns in supported text files up to 1 MB. Your file is not uploaded or executed.
+            </p>
+          </div>
+          <span class="privacy-badge">On this device</span>
+        </div>
+        <div class="card scanner-card">
+          <form id="file-form" novalidate>
+            <label for="file-input">Choose a file (up to 25 MB)</label>
+            <div class="input-row file-row">
+              <input id="file-input" type="file" />
+              <button type="submit" class="btn-primary">Inspect file</button>
+            </div>
+            <p id="file-error" class="error" role="alert"></p>
+          </form>
+          <div id="file-result" class="file-result hidden" aria-live="polite"></div>
+          <p class="scanner-disclaimer">
+            This is a basic local check, not a full antivirus scan. Archives are not unpacked, and only selected script patterns are checked.
+            For broader scanning, use trusted, up-to-date security software. Don’t open unexpected attachments.
+          </p>
+        </div>
+      </section>
+
+      <section id="file-examples" class="section">
+        <h2>File checker examples</h2>
+        <p class="section-sub">Choose a sample to run the same local checks. Risky samples contain inert test data; nothing is uploaded or executed.</p>
+        <div class="examples-grid">
+          <button type="button" class="sample-card file-sample-card" data-file-sample="note">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">TXT</span><span class="platform-copy"><strong>Plain text note</strong><small>meeting-notes.txt</small></span></span>
+                <span class="sample-status safe">No indicators</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">A normal text file with no common warning patterns.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">meeting-notes.txt</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="pdf">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">PDF</span><span class="platform-copy"><strong>PDF document</strong><small>sample-document.pdf</small></span></span>
+                <span class="sample-status safe">Recognized type</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">A sample PDF signature with no common warning indicators.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">sample-document.pdf</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="script">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">JS</span><span class="platform-copy"><strong>Script pattern</strong><small>static-pattern-demo.js</small></span></span>
+                <span class="sample-status warn">Review</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">An inert comment containing a pattern the scanner flags.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">static-pattern-demo.js</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="fakeExecutable">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">MZ</span><span class="platform-copy"><strong>Simulated executable</strong><small>invoice.jpg</small></span></span>
+                <span class="sample-status danger">High risk</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">A simulated executable signature with a mismatched image extension; it is not a runnable program.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">invoice.jpg</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="scriptRisk">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">JS</span><span class="platform-copy"><strong>High-risk script patterns</strong><small>inert-script-demo.js</small></span></span>
+                <span class="sample-status danger">High risk</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">Two suspicious text patterns inside comments only; no code is executed.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">inert-script-demo.js</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="doubleExtension">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">EXE</span><span class="platform-copy"><strong>Double-extension attachment</strong><small>invoice.pdf.exe</small></span></span>
+                <span class="sample-status warn">Review</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">The final extension is executable, despite the document-like name. The sample content is plain text, not a program.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">invoice.pdf.exe</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="disguisedArchive">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">ZIP</span><span class="platform-copy"><strong>Archive disguised as PDF</strong><small>delivery-note.pdf</small></span></span>
+                <span class="sample-status warn">Review</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">A simulated archive signature with a PDF filename; it is not a real archive and has no contents to unpack.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">delivery-note.pdf</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="htaPattern">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">HTA</span><span class="platform-copy"><strong>HTA command pattern</strong><small>support-note.hta</small></span></span>
+                <span class="sample-status warn">Review</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">An inert comment matches a script warning pattern; it contains no runnable command.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">support-note.hta</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="archive">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">ZIP</span><span class="platform-copy"><strong>Archive contents not inspected</strong><small>archive-demo.zip</small></span></span>
+                <span class="sample-status warn">Limited check</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">A simulated ZIP signature; the scanner identifies the container but does not unpack or scan contents.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">archive-demo.zip</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="empty">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">TXT</span><span class="platform-copy"><strong>Empty attachment</strong><small>empty-attachment.txt</small></span></span>
+                <span class="sample-status warn">Empty file</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">Shows how the checker reports a file with no content.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">empty-attachment.txt</span></div>
+          </button>
+          <button type="button" class="sample-card file-sample-card" data-file-sample="png">
+            <div class="sample-content">
+              <div class="sample-meta">
+                <span class="platform-name"><span class="file-example-icon" aria-hidden="true">PNG</span><span class="platform-copy"><strong>Image signature check</strong><small>thumbnail.png</small></span></span>
+                <span class="sample-status safe">Recognized type</span>
+              </div>
+              <div class="sample-message"><span class="sample-label">WHAT IT TESTS</span><p class="sample-msg">Only the PNG header bytes are present; recognizing a type does not prove a file is safe.</p></div>
+            </div>
+            <div class="sample-url-wrap"><span class="sample-label">SELECT TO INSPECT</span><span class="sample-url">thumbnail.png</span></div>
+          </button>
+        </div>
+      </section>
+
+      <section id="visual-guide" class="section">
+        <h2>Visual field guide</h2>
+        <p class="section-sub">Three quick reminders for checking links and downloads before you act.</p>
+        <div class="visual-gallery">
+          <figure class="visual-guide-card">
+            <img src="assets/field-guide-links.jpg" alt="Close-up of glowing circuit traces on a computer board." loading="lazy" decoding="async" />
+            <figcaption>
+              <span class="visual-guide-number">01 / LINKS</span>
+              <h3>Read the real domain</h3>
+              <p>A familiar name at the start of a URL can be bait. Check the hostname before its first slash.</p>
+            </figcaption>
+          </figure>
+          <figure class="visual-guide-card">
+            <img src="assets/field-guide-files.jpg" alt="Person using a bank card to make a payment on a laptop." loading="lazy" decoding="async" />
+            <figcaption>
+              <span class="visual-guide-number">02 / FILES</span>
+              <h3>Check the full filename</h3>
+              <p>Look beyond the first extension. A document-like name may end with an executable extension.</p>
+            </figcaption>
+          </figure>
+          <figure class="visual-guide-card">
+            <img src="assets/field-guide-verify.jpg" alt="Server racks and network cables in a data center." loading="lazy" decoding="async" />
+            <figcaption>
+              <span class="visual-guide-number">03 / VERIFY</span>
+              <h3>Use a known route</h3>
+              <p>Ignore unexpected message links. Open the official app or type a saved, trusted address yourself.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="visual-gallery-credit">Photos from <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a> under the Unsplash License.</p>
+      </section>
+
+      <section id="safety" class="section">
+        <div class="card">
+          <p class="eyebrow"><span></span> Everyday protection</p>
+          <h2>How to stay safe online</h2>
+          <p class="section-sub">Pause, inspect, and verify before you click or share information.</p>
+          <div class="safety-grid">
+            <article><span>01</span><h3>Read the real domain</h3><p>Check the hostname between “://” and the next “/” (or end of the address). A familiar brand in a subdomain or path does not mean that brand owns the site.</p></article>
+            <article><span>02</span><h3>Don’t trust urgency</h3><p>Unexpected threats, prizes, delivery fees, or account warnings are common pressure tactics. Contact the organization another way.</p></article>
+            <article><span>03</span><h3>Use known routes</h3><p>Open the official app, use a saved bookmark, or type the address yourself instead of signing in from a message link.</p></article>
+            <article><span>04</span><h3>Protect sign-ins</h3><p>Use unique passwords with a password manager and turn on multi-factor authentication. Never share one-time codes.</p></article>
+            <article><span>05</span><h3>Treat downloads carefully</h3><p>Don’t open unexpected attachments or install software from pop-ups. Keep your browser, device, and security tools updated.</p></article>
+            <article><span>06</span><h3>HTTPS isn’t a trust mark</h3><p>HTTPS encrypts a connection but does not prove that the site is honest or belongs to the company it mentions.</p></article>
+          </div>
+          <div class="safety-callout">
+            <strong>Already clicked or entered a password?</strong>
+            <p>Close the page. Visit the real service directly, change the affected password, sign out unknown sessions, and contact your bank if payment details were shared.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" class="section">
+        <div class="card">
+          <p class="eyebrow"><span></span> Transparent checks</p>
+          <h2>How LinkLens works</h2>
+          <p class="section-sub">LinkLens uses local heuristics to explain suspicious patterns. It does not visit the link or check a live threat-intelligence database.</p>
+          <div class="process-grid">
+            <article><span>01</span><h3>Parse the address</h3><p>The browser separates the protocol, host, domain, subdomain, path, and query string.</p></article>
+            <article><span>02</span><h3>Look for warning signs</h3><p>Checks include lookalike brand names, unusual endings, URL shorteners, raw IP addresses, and misleading @ syntax.</p></article>
+            <article><span>03</span><h3>Explain the score</h3><p>Detected indicators add to a capped heuristic score. It is an estimate, not a verdict or a reputation lookup.</p></article>
+            <article><span>04</span><h3>Choose a safer action</h3><p>Review the real destination and use official apps or contact details to verify unexpected requests.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="section">
+        <div class="card">
+          <div class="quiz-head">
+            <div>
+              <h2>Spot the fake link</h2>
+              <p class="section-sub">Pick the scam link. Each play has five shuffled questions; replay for a fresh set.</p>
+            </div>
+            <p id="quiz-score" class="mono muted" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <div id="quiz-body" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="history" class="section">
+        <div class="history-head">
+          <h2>Recent checks</h2>
+          <button id="clear-history" type="button" class="link-btn">Clear history</button>
+        </div>
+        <div id="history-box" class="card history-box"></div>
+      </section>
+
+      <section id="account" class="section">
+        <div class="card account-card">
+          <p class="eyebrow"><span></span> Your account</p>
+          <h2>Account</h2>
+          <p id="account-description" class="section-sub">
+            Save a local profile name in this browser. Files are always checked on this device and are never uploaded.
+          </p>
+          <p id="account-status" class="account-status" role="status" aria-live="polite">
+            Checking account configuration…
+          </p>
+          <div id="local-profile" hidden>
+            <form id="local-profile-form" class="account-form" novalidate>
+              <div>
+                <label for="local-profile-name">Display name</label>
+                <input id="local-profile-name" type="text" autocomplete="nickname" maxlength="80" required />
+              </div>
+              <div class="account-actions">
+                <button class="btn-primary" type="submit">Save local profile</button>
+                <button id="local-profile-cancel" class="link-btn" type="button" hidden>Cancel</button>
+              </div>
+            </form>
+            <div id="local-profile-summary" class="account-profile hidden">
+              <p>Profile name: <strong id="local-profile-display-name"></strong></p>
+              <p id="local-profile-history-count" class="muted"></p>
+              <div class="account-actions">
+                <button id="local-profile-edit" class="link-btn" type="button">Change name</button>
+                <button id="local-profile-remove" class="link-btn" type="button">Remove profile</button>
+              </div>
+            </div>
+            <p id="local-profile-message" class="account-message" role="status" aria-live="polite"></p>
+          </div>
+          <label id="account-sync-option" class="account-sync-option">
+            <input id="account-sync-history" type="checkbox" disabled />
+            <span>
+              <strong>Sync recent link checks</strong>
+              <small>When enabled, link URLs and results are stored in your account. Uncheck to stop syncing; use Clear history to remove synced checks.</small>
+            </span>
+          </label>
+          <fieldset id="account-controls" disabled>
+            <form id="account-auth-form" class="account-form" novalidate>
+              <div id="account-name-row" hidden>
+                <label for="account-name">Display name (optional)</label>
+                <input id="account-name" type="text" autocomplete="name" maxlength="80" />
+              </div>
+              <div>
+                <label for="account-email">Email</label>
+                <input id="account-email" type="email" autocomplete="email" required />
+              </div>
+              <div>
+                <label for="account-password">Password</label>
+                <input id="account-password" type="password" autocomplete="current-password" minlength="8" required />
+              </div>
+              <div class="account-actions">
+                <button id="account-submit" class="btn-primary" type="submit">Sign in</button>
+                <button id="account-mode-toggle" class="link-btn" type="button">Create an account</button>
+                <button id="account-reset" class="link-btn" type="button">Forgot password?</button>
+              </div>
+            </form>
+            <form id="account-recovery-form" class="account-form hidden" novalidate>
+              <div>
+                <label for="account-new-password">New password</label>
+                <input id="account-new-password" type="password" autocomplete="new-password" minlength="8" required />
+              </div>
+              <button class="btn-primary" type="submit">Update password</button>
+            </form>
+            <div id="account-profile" class="account-profile hidden">
+              <p>Signed in as <strong id="account-profile-email"></strong></p>
+              <form id="account-profile-form" class="account-form">
+                <div>
+                  <label for="account-profile-name">Display name</label>
+                  <input id="account-profile-name" type="text" autocomplete="name" maxlength="80" />
+                </div>
+                <div class="account-actions">
+                  <button class="btn-primary" type="submit">Save profile</button>
+                  <button id="account-signout" class="link-btn" type="button">Sign out</button>
+                </div>
+              </form>
+            </div>
+            <p id="account-message" class="account-message" role="status" aria-live="polite"></p>
+          </fieldset>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-info">
+        <h2>About LinkLens</h2>
+        <p>LinkLens checks links and files with local browser-based heuristics. It does not open links, upload files, or query a live threat-intelligence service.</p>
+        <p>A low score is not proof that a link or file is safe. Verify unexpected requests through the organization’s official app or website.</p>
+        <p>Recent checks stay in this browser by default. Cloud account sync is optional and requires a connected Supabase project; local profiles do not sync across devices.</p>
+      </div>
+      <p class="footer-note">Link checks and file inspection run locally. Local profiles work in this browser; optional cloud accounts and history sync use Supabase.</p>
+    </footer>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>
